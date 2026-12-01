@@ -1,0 +1,16 @@
+{
+  "name": "adriancoach",
+  "version": "1.0.0",
+  "description": "Landing page y simulador de diagnóstico para Adrian Belca Personal Trainer",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "npx tailwindcss -i ./src/styles.css -o ./dist/assets/styles.css --watch"
+  },
+  "keywords": [],
+  "author": "Adrian Belca",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.15"
+  }
+}

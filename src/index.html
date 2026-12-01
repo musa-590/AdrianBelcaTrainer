@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADRIAN BELCA | Asesoría Personalizada de Entrenamiento y Alimentación</title>
+  <meta name="description" content="Asesoría personalizada de entrenamiento y alimentación con Adrian Belca, Personal Trainer certificado por IPD y formado en Nutrición Deportiva. Planes adaptados a tu objetivo y nivel." />
+  <meta name="theme-color" content="#070709" />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:title" content="ADRIAN BELCA | Asesoría Personalizada de Entrenamiento y Alimentación" />
+  <meta property="og:description" content="Programa integral adaptado a tu nivel, punto de partida, disponibilidad y metabolismo. Entrenamiento, plan nutricional de 20 días y seguimiento continuo." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ADRIAN BELCA | Personal Trainer IPD y Nutrición Deportiva" />
+  <meta name="twitter:description" content="Asesoría personalizada de entrenamiento y alimentación con seguimiento real." />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet" />
+
+  <!-- CSS compilado y purgado -->
+  <link rel="stylesheet" href="{{STYLES_PATH}}" />
+</head>
+<body class="bg-obsidian text-white selection:bg-gold selection:text-obsidian relative">
+
+  <!-- ===================================================================== -->
+  <!-- FONDO AMBIENTAL LIQUID GLASS (Orbes líquidos de luz dorada y grafito) -->
+  <!-- ===================================================================== -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-grid-pattern">
+    <!-- Orbe Ámbar Superior Izquierdo -->
+    <div class="absolute -top-32 -left-24 w-[420px] h-[420px] md:w-[620px] md:h-[620px] rounded-full bg-gold/20 blur-[130px] animate-blob-slow"></div>
+    <!-- Orbe Dorado Medio Derecho -->
+    <div class="absolute top-[32%] -right-32 w-[380px] h-[380px] md:w-[560px] md:h-[560px] rounded-full bg-amber-600/15 blur-[140px] animate-blob-reverse"></div>
+    <!-- Orbe Cristal Blanco/Dorado Inferior -->
+    <div class="absolute bottom-[-120px] left-[22%] w-[440px] h-[440px] rounded-full bg-gold/15 blur-[150px] animate-blob-slow"></div>
+    <!-- Viñeta profunda para máximo contraste -->
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_0%,rgba(7,7,9,0.72)_78%,#070709_100%)]"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NAVEGACIÓN FLOTANTE LIQUID GLASS                                      -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-3 sm:top-5 inset-x-0 z-50 px-3 sm:px-6">
+    <nav class="max-w-7xl mx-auto liquid-nav rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between">
+      <!-- Marca y Monograma AB -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full liquid-glass-gold flex items-center justify-center font-black text-gold tracking-tighter text-base group-hover:scale-105 transition-transform">
+          AB
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm sm:text-base font-extrabold tracking-widest uppercase text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-gold inline-block"></span>
+            ADRIAN BELCA
+          </div>
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+            Personal Trainer • IPD
+          </div>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <div class="hidden lg:flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-zinc-300">
+        <a href="#metodo" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-gold transition">Mi Método</a>
+        <a href="#diagnostico" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-gold transition">Diagnóstico IA</a>
+        <a href="#incluye" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-gold transition">Qué Incluye</a>
+        <a href="#entrenador" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-gold transition">Certificaciones</a>
+        <a href="#planes" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-gold transition">Planes</a>
+        <a href="#redes" class="px-3.5 py-2 rounded-full hover:bg-white/10 hover:text-gold transition">Redes</a>
+      </div>
+
+      <!-- Acciones -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="openBookingModal('Plan Premium · 20 Sesiones (S/ 300)')"
+          class="hidden sm:inline-flex items-center gap-2 btn-liquid-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider"
+        >
+          <span>Comenzar Ahora</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+
+        <!-- Botón Menú Móvil -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          class="lg:hidden w-10 h-10 rounded-full btn-liquid-clear flex items-center justify-center text-white"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Panel Menú Móvil Liquid Glass -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2.5 liquid-nav rounded-3xl p-5 flex-col gap-2 text-sm font-semibold">
+      <a href="#metodo" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 text-zinc-200 flex justify-between items-center">
+        <span>Mi Método (6 Pilares)</span><span class="text-gold">→</span>
+      </a>
+      <a href="#diagnostico" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 text-zinc-200 flex justify-between items-center">
+        <span>Diagnóstico Punto de Partida</span><span class="text-gold">→</span>
+      </a>
+      <a href="#incluye" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 text-zinc-200 flex justify-between items-center">
+        <span>¿Qué Incluye tu Asesoría?</span><span class="text-gold">→</span>
+      </a>
+      <a href="#entrenador" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 text-zinc-200 flex justify-between items-center">
+        <span>Entrenador y Certificaciones</span><span class="text-gold">→</span>
+      </a>
+      <a href="#planes" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 text-zinc-200 flex justify-between items-center">
+        <span>Planes y Precios (desde S/ 150)</span><span class="text-gold">→</span>
+      </a>
+      <a href="#redes" class="mobile-link px-4 py-3 rounded-2xl hover:bg-white/10 text-zinc-200 flex justify-between items-center">
+        <span>Redes Sociales</span><span class="text-gold">→</span>
+      </a>
+      <button
+        onclick="toggleMobileMenu(); openBookingModal('Plan Premium · 20 Sesiones (S/ 300)')"
+        class="mt-2 w-full btn-liquid-gold py-3.5 rounded-2xl text-xs uppercase tracking-widest"
+      >
+        Comienza Tu Proceso
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION (Basado en Página 1 del PDF)                             -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+      <!-- Columna Izquierda: Propuesta de valor -->
+      <div class="lg:col-span-7 space-y-6 sm:space-y-8">
+        <!-- Badge Credencial -->
+        <div class="inline-flex flex-wrap items-center gap-2.5 liquid-glass rounded-full px-4 py-2 text-xs font-semibold text-zinc-200">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold"></span>
+          </span>
+          <span class="text-gold uppercase tracking-wider font-bold">Personal Trainer Certificado por IPD</span>
+          <span class="text-zinc-500 hidden sm:inline">|</span>
+          <span class="text-zinc-300">Formación en Nutrición Deportiva</span>
+        </div>
+
+        <!-- Título Principal -->
+        <div class="space-y-3">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.26em] text-gold">
+            Asesoría Personalizada de Entrenamiento y Alimentación
+          </p>
+          <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.06] text-white">
+            Tu objetivo es <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-amber-500">personal.</span><br />
+            Tu proceso también debería serlo.
+          </h1>
+        </div>
+
+        <!-- Subtítulo -->
+        <p class="text-base sm:text-lg text-zinc-300 max-w-2xl leading-relaxed">
+          Olvídate de las rutinas genéricas. Diseñamos un programa integral adaptado a tu <strong class="text-white">nivel, punto de partida, disponibilidad y metabolismo</strong>, con ajustes continuos a medida que evolucionas.
+        </p>
+
+        <!-- Botones CTA -->
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+          <a href="#diagnostico" class="btn-liquid-gold px-7 py-4 rounded-2xl text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+            </svg>
+            <span>Evaluar mi Punto de Partida</span>
+          </a>
+
+          <a href="#planes" class="btn-liquid-clear px-7 py-4 rounded-2xl text-sm font-bold uppercase tracking-wider text-white inline-flex items-center justify-center gap-2">
+            <span>Ver Planes desde S/ 150</span>
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Micro-indicadores de autoridad -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-xl">
+          <div class="liquid-glass rounded-2xl p-3.5 sm:p-4">
+            <div class="text-xl sm:text-2xl font-black text-gold">270h+</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5">Formación certificada</div>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3.5 sm:p-4">
+            <div class="text-xl sm:text-2xl font-black text-white">20 Días</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5">Plan nutricional base</div>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3.5 sm:p-4">
+            <div class="text-xl sm:text-2xl font-black text-gold">100%</div>
+            <div class="text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5">Proceso sin plantillas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Tarjeta Escultural Liquid Glass Interactiva -->
+      <div class="lg:col-span-5">
+        <div class="liquid-glass-gold specular-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+          <!-- Reflejo líquido superior -->
+          <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold/25 blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 space-y-6">
+            <!-- Header de la tarjeta -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-5">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-light via-gold to-gold-dark text-obsidian font-black text-2xl flex items-center justify-center shadow-lg shadow-gold/30">
+                  AB
+                </div>
+                <div>
+                  <div class="text-lg font-black tracking-wide text-white">ADRIAN BELCA</div>
+                  <div class="text-xs text-gold font-semibold uppercase tracking-widest">Sistema Integral 360°</div>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold uppercase tracking-wider">
+                Cupos Activos
+              </span>
+            </div>
+
+            <!-- Los 3 Pilares del Hero del PDF -->
+            <div class="space-y-3">
+              <div class="liquid-glass rounded-2xl p-4 flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h1.75v11H6.5zM15.75 6.5h1.75v11h-1.75zM4 9h2.5v6H4zM17.5 9H20v6h-2.5zM8.25 12h7.5" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Entrenamiento Personalizado</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5">Rutinas, cargas, técnica y progresión según tu nivel.</p>
+                </div>
+              </div>
+
+              <div class="liquid-glass rounded-2xl p-4 flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 2-4 2.5-5.5 5-2 3.5-.5 9.5 3.5 11.5 1.2.6 2.8.6 4 0 4-2 5.5-8 3.5-11.5C16 5.5 13.5 5 12 3z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c0-1 .8-2 2-2" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Alimentación Personalizada</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5">Plan de 20 días, porciones, macros e hidratación.</p>
+                </div>
+              </div>
+
+              <div class="liquid-glass rounded-2xl p-4 flex items-center gap-4">
+                <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center text-gold shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Seguimiento Continuo</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5">Medición real y ajustes estratégicos en cada etapa.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Frase clave de portada -->
+            <div class="rounded-2xl bg-obsidian/70 border border-gold/30 p-4 text-center">
+              <p class="text-xs sm:text-sm font-black uppercase tracking-[0.2em] text-gold">
+                “Tu cambio comienza con un plan.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CINTA DORADA CINÉTICA (Fiel a la barra amarilla de la Página 3)       -->
+  <!-- ===================================================================== -->
+  <div class="relative py-4 bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian overflow-hidden border-y border-white/25 shadow-[0_0_50px_rgba(245,183,49,0.28)]">
+    <div class="flex whitespace-nowrap animate-marquee font-black text-xs sm:text-sm tracking-[0.26em] uppercase">
+      <div class="flex items-center gap-8 px-4">
+        <span>EVALUAMOS</span><span>→</span>
+        <span>PLANIFICAMOS</span><span>→</span>
+        <span>EJECUTAMOS</span><span>→</span>
+        <span>MEDIMOS</span><span>→</span>
+        <span>AJUSTAMOS</span><span>•</span>
+        <span>NO ES UNA PLANTILLA</span><span>•</span>
+        <span>EVALUAMOS</span><span>→</span>
+        <span>PLANIFICAMOS</span><span>→</span>
+        <span>EJECUTAMOS</span><span>→</span>
+        <span>MEDIMOS</span><span>→</span>
+        <span>AJUSTAMOS</span><span>•</span>
+      </div>
+      <div class="flex items-center gap-8 px-4" aria-hidden="true">
+        <span>EVALUAMOS</span><span>→</span>
+        <span>PLANIFICAMOS</span><span>→</span>
+        <span>EJECUTAMOS</span><span>→</span>
+        <span>MEDIMOS</span><span>→</span>
+        <span>AJUSTAMOS</span><span>•</span>
+        <span>NO ES UNA PLANTILLA</span><span>•</span>
+        <span>EVALUAMOS</span><span>→</span>
+        <span>PLANIFICAMOS</span><span>→</span>
+        <span>EJECUTAMOS</span><span>→</span>
+        <span>MEDIMOS</span><span>→</span>
+        <span>AJUSTAMOS</span><span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MI MÉTODO: LOS 6 PILARES + CICLO INTERACTIVO (Página 3 del PDF)       -->
+  <!-- ===================================================================== -->
+  <section id="metodo" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <!-- Encabezado de Sección -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.25em] text-gold">El Proceso • Mi Método</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+            Un programa diseñado para la persona, <span class="text-gold">no una plantilla para todos.</span>
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-zinc-400 max-w-md border-l-2 border-gold pl-4 italic">
+          “No se trata de entrenar más. Se trata de entrenar mejor y con un plan.”
+        </p>
+      </div>
+
+      <!-- Grid de 6 Tarjetas Liquid Glass (Fiel a la estructura 01-06 de la Página 3) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- 01 -->
+        <article class="liquid-glass specular-card rounded-3xl p-7 reveal group">
+          <div class="relative z-10 flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gold/12 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <span class="outline-num text-5xl">01</span>
+          </div>
+          <h3 class="relative z-10 text-lg font-extrabold uppercase tracking-wider text-white mb-2.5">Objetivo</h3>
+          <p class="relative z-10 text-sm text-zinc-300 leading-relaxed">
+            Pérdida de grasa · Ganancia muscular · Recomposición corporal · Fuerza · Condición física.
+          </p>
+        </article>
+
+        <!-- 02 -->
+        <article class="liquid-glass specular-card rounded-3xl p-7 reveal group">
+          <div class="relative z-10 flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gold/12 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 19v-7m5 7V7m5 12v-4" />
+              </svg>
+            </div>
+            <span class="outline-num text-5xl">02</span>
+          </div>
+          <h3 class="relative z-10 text-lg font-extrabold uppercase tracking-wider text-white mb-2.5">Punto de Partida</h3>
+          <p class="relative z-10 text-sm text-zinc-300 leading-relaxed">
+            Peso · Talla · Experiencia · Nivel de entrenamiento · Condición física inicial.
+          </p>
+        </article>
+
+        <!-- 03 -->
+        <article class="liquid-glass specular-card rounded-3xl p-7 reveal group">
+          <div class="relative z-10 flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gold/12 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h1.75v11H6.5zM15.75 6.5h1.75v11h-1.75zM4 9h2.5v6H4zM17.5 9H20v6h-2.5zM8.25 12h7.5" />
+              </svg>
+            </div>
+            <span class="outline-num text-5xl">03</span>
+          </div>
+          <h3 class="relative z-10 text-lg font-extrabold uppercase tracking-wider text-white mb-2.5">Entrenamiento</h3>
+          <p class="relative z-10 text-sm text-zinc-300 leading-relaxed">
+            Rutinas estructuradas según el nivel, biomecánica, disponibilidad y objetivo de cada alumno.
+          </p>
+        </article>
+
+        <!-- 04 -->
+        <article class="liquid-glass specular-card rounded-3xl p-7 reveal group">
+          <div class="relative z-10 flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gold/12 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4c-1.5 1.8-4 2.4-5.5 4.8-1.8 3.2-.4 9 3.5 10.8 1.2.5 2.8.5 4 0 3.9-1.8 5.3-7.6 3.5-10.8C16 6.4 13.5 5.8 12 4z" />
+              </svg>
+            </div>
+            <span class="outline-num text-5xl">04</span>
+          </div>
+          <h3 class="relative z-10 text-lg font-extrabold uppercase tracking-wider text-white mb-2.5">Alimentación</h3>
+          <p class="relative z-10 text-sm text-zinc-300 leading-relaxed">
+            Plan alimenticio personalizado según tus requerimientos, preferencias y necesidades reales.
+          </p>
+        </article>
+
+        <!-- 05 -->
+        <article class="liquid-glass specular-card rounded-3xl p-7 reveal group">
+          <div class="relative z-10 flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gold/12 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+              </svg>
+            </div>
+            <span class="outline-num text-5xl">05</span>
+          </div>
+          <h3 class="relative z-10 text-lg font-extrabold uppercase tracking-wider text-white mb-2.5">Seguimiento</h3>
+          <p class="relative z-10 text-sm text-zinc-300 leading-relaxed">
+            Evaluación constante del progreso, resolución de dudas y ajustes cuando sean necesarios.
+          </p>
+        </article>
+
+        <!-- 06 -->
+        <article class="liquid-glass specular-card rounded-3xl p-7 reveal group">
+          <div class="relative z-10 flex items-start justify-between mb-6">
+            <div class="w-12 h-12 rounded-2xl bg-gold/12 border border-gold/30 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0-6 6m6-6 6 6" />
+              </svg>
+            </div>
+            <span class="outline-num text-5xl">06</span>
+          </div>
+          <h3 class="relative z-10 text-lg font-extrabold uppercase tracking-wider text-white mb-2.5">Progresión</h3>
+          <p class="relative z-10 text-sm text-zinc-300 leading-relaxed">
+            El programa nunca se queda estático: evoluciona en intensidad y nutrición conforme mejoras.
+          </p>
+        </article>
+      </div>
+
+      <!-- Explorador Interactivo del Ciclo de 5 Fases -->
+      <div class="mt-10 liquid-glass rounded-3xl p-6 sm:p-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold">Explora el Ciclo Activo</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">¿Cómo evoluciona tu proceso semana a semana?</h3>
+          </div>
+          <span class="text-xs text-zinc-400">Toca cada etapa para inspeccionarla</span>
+        </div>
+
+        <!-- Botones de las 5 Fases -->
+        <div id="cycleTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6">
+          <button type="button" data-phase="0" class="cycle-tab px-4 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all">
+            1. Evaluamos
+          </button>
+          <button type="button" data-phase="1" class="cycle-tab px-4 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all">
+            2. Planificamos
+          </button>
+          <button type="button" data-phase="2" class="cycle-tab px-4 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all">
+            3. Ejecutamos
+          </button>
+          <button type="button" data-phase="3" class="cycle-tab px-4 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all">
+            4. Medimos
+          </button>
+          <button type="button" data-phase="4" class="cycle-tab col-span-2 sm:col-span-1 px-4 py-3 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition-all">
+            5. Ajustamos
+          </button>
+        </div>
+
+        <!-- Panel Dinámico de Fase -->
+        <div id="cycleContent" class="rounded-2xl bg-obsidian/65 border border-white/10 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <!-- Renderizado vía JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FUNCIONALIDAD INNOVADORA 1: SIMULADOR "DIAGNÓSTICO PUNTO DE PARTIDA"  -->
+  <!-- ===================================================================== -->
+  <section id="diagnostico" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-3 reveal">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-glass text-xs font-bold uppercase tracking-[0.22em] text-gold">
+          <span>✦</span> Herramienta Interactiva Gratuita
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+          Simulador de <span class="text-gold">Punto de Partida</span>
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400">
+          Basado en los pasos <strong class="text-white">01 Objetivo</strong> y <strong class="text-white">02 Punto de Partida</strong> del método Adrian Belca. Obtén al instante tu estimación calórica, macros, hidratación diaria y el plan ideal para tu disponibilidad.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch reveal">
+        <!-- Panel de Entradas (Izquierda) -->
+        <div class="lg:col-span-6 liquid-glass rounded-[2rem] p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <h3 class="text-lg font-extrabold text-white">1. Configura tu Perfil</h3>
+            <span class="text-xs font-semibold text-gold bg-gold/10 px-3 py-1 rounded-full">Tiempo real</span>
+          </div>
+
+          <!-- Selector de Objetivo (Exactamente los 5 del PDF) -->
+          <div class="space-y-2.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Tu Objetivo Principal</label>
+            <div id="goalSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button type="button" data-goal="fatloss" class="goal-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition text-center">Pérdida de grasa</button>
+              <button type="button" data-goal="muscle" class="goal-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition text-center">Ganancia muscular</button>
+              <button type="button" data-goal="recomp" class="goal-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition text-center">Recomposición</button>
+              <button type="button" data-goal="strength" class="goal-btn px-3 py-2.5 rounded-xl text-xs font-bold border transition text-center">Fuerza</button>
+              <button type="button" data-goal="fitness" class="goal-btn col-span-2 sm:col-span-2 px-3 py-2.5 rounded-xl text-xs font-bold border transition text-center">Condición física integral</button>
+            </div>
+          </div>
+
+          <!-- Sexo y Nivel de Experiencia -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Perfil Biológico</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-sex="male" class="sex-btn py-2.5 rounded-xl text-xs font-bold border transition">Masculino</button>
+                <button type="button" data-sex="female" class="sex-btn py-2.5 rounded-xl text-xs font-bold border transition">Femenino</button>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Nivel Actual</label>
+              <select id="levelInput" class="w-full bg-obsidian/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white focus:outline-none focus:border-gold">
+                <option value="Principiante">Principiante (0 - 6 meses)</option>
+                <option value="Intermedio" selected>Intermedio (6 meses - 2 años)</option>
+                <option value="Avanzado">Avanzado (+2 años)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sliders: Peso, Talla, Edad -->
+          <div class="space-y-5 pt-1">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span class="text-zinc-300 uppercase tracking-wider">Peso Actual</span>
+                <span class="text-gold text-sm"><span id="weightVal">74</span> kg</span>
+              </div>
+              <input id="weightSlider" type="range" min="40" max="140" value="74" class="w-full gold-slider" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span class="text-zinc-300 uppercase tracking-wider">Talla / Estatura</span>
+                <span class="text-gold text-sm"><span id="heightVal">172</span> cm</span>
+              </div>
+              <input id="heightSlider" type="range" min="140" max="210" value="172" class="w-full gold-slider" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span class="text-zinc-300 uppercase tracking-wider">Edad</span>
+                <span class="text-gold text-sm"><span id="ageVal">27</span> años</span>
+              </div>
+              <input id="ageSlider" type="range" min="16" max="65" value="27" class="w-full gold-slider" />
+            </div>
+          </div>
+
+          <!-- Disponibilidad Semanal -->
+          <div class="space-y-2.5 pt-1">
+            <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Disponibilidad para Entrenar</label>
+            <div id="daysSelector" class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-days="3" class="days-btn py-3 rounded-xl text-xs font-bold border transition">
+                2-3 días/sem
+                <span class="block text-[10px] font-normal opacity-75 mt-0.5">10 sesiones</span>
+              </button>
+              <button type="button" data-days="4" class="days-btn py-3 rounded-xl text-xs font-bold border transition">
+                3-4 días/sem
+                <span class="block text-[10px] font-normal opacity-75 mt-0.5">15 sesiones</span>
+              </button>
+              <button type="button" data-days="5" class="days-btn py-3 rounded-xl text-xs font-bold border transition">
+                Lunes a Viernes
+                <span class="block text-[10px] font-normal opacity-75 mt-0.5">20 sesiones</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Resultados Inteligentes (Derecha) -->
+        <div class="lg:col-span-6 liquid-glass-gold rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gold">Resultado Estimado</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">Tu Hoja de Ruta Inicial</h3>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] uppercase tracking-wider text-zinc-300">IMC Referencial</div>
+                <div id="bmiDisplay" class="text-lg font-black text-gold">25.0</div>
+              </div>
+            </div>
+
+            <!-- KPIs Principales: Calorías + Hidratación -->
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="rounded-2xl bg-obsidian/70 border border-white/10 p-4">
+                <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Calorías Objetivo</div>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                  <span id="calDisplay" class="text-2xl sm:text-3xl font-black text-white">2,180</span>
+                  <span class="text-xs font-bold text-gold">kcal/día</span>
+                </div>
+                <div id="calStrategy" class="text-[11px] text-zinc-400 mt-1">Déficit controlado sostenible</div>
+              </div>
+
+              <div class="rounded-2xl bg-obsidian/70 border border-white/10 p-4">
+                <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Hidratación Sugerida</div>
+                <div class="mt-1 flex items-baseline gap-1.5">
+                  <span id="waterDisplay" class="text-2xl sm:text-3xl font-black text-white">2.8</span>
+                  <span class="text-xs font-bold text-gold">Litros/día</span>
+                </div>
+                <div class="text-[11px] text-zinc-400 mt-1">+500 ml por sesión intensa</div>
+              </div>
+            </div>
+
+            <!-- Barras de Macros (Proteína, Carbos, Grasas) -->
+            <div class="rounded-2xl bg-obsidian/70 border border-white/10 p-5 space-y-3.5">
+              <div class="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-zinc-300">
+                <span>Distribución Orientativa de Macros</span>
+                <span class="text-gold">Plan de 20 Días</span>
+              </div>
+
+              <div class="space-y-2.5 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-zinc-300 font-semibold">Proteínas</span>
+                    <span class="font-bold text-white"><span id="protVal">155</span> g</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="protBar" class="h-full rounded-full bg-gradient-to-r from-gold to-gold-light transition-all duration-500" style="width: 34%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-zinc-300 font-semibold">Carbohidratos</span>
+                    <span class="font-bold text-white"><span id="carbVal">240</span> g</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="carbBar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-gold transition-all duration-500" style="width: 44%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-zinc-300 font-semibold">Grasas Saludables</span>
+                    <span class="font-bold text-white"><span id="fatVal">64</span> g</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                    <div id="fatBar" class="h-full rounded-full bg-gradient-to-r from-zinc-400 to-zinc-200 transition-all duration-500" style="width: 22%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plan Recomendado Dinámico -->
+            <div class="rounded-2xl bg-gradient-to-r from-gold/20 via-obsidian/80 to-obsidian/80 border border-gold/45 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-[10px] font-black uppercase tracking-[0.22em] text-gold">Plan Recomendado Para Ti</div>
+                <div id="recPlanName" class="text-lg font-black text-white mt-0.5">PLAN PREMIUM • 20 SESIONES</div>
+                <p id="recPlanDesc" class="text-xs text-zinc-300 mt-1">Ideal para ritmo de Lunes a Viernes con seguimiento intensivo y progresión acelerada.</p>
+              </div>
+              <div class="shrink-0 text-left sm:text-right">
+                <div id="recPlanPrice" class="text-2xl font-black text-gold">S/ 300</div>
+                <div class="text-[11px] text-zinc-400">Asesoría integral</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones del Diagnóstico -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <button
+              type="button"
+              onclick="openBookingWithDiagnostic()"
+              class="btn-liquid-gold py-3.5 px-5 rounded-2xl text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+            >
+              <span>Enviar Diagnóstico a Adrian</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="copyDiagnosticSummary()"
+              class="btn-liquid-clear py-3.5 px-5 rounded-2xl text-xs font-bold uppercase tracking-wider text-white flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2m-6 12h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2z" />
+              </svg>
+              <span>Copiar mi Ficha</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- ¿QUÉ INCLUYE TU ASESORÍA? + VISTA PREVIA INTERACTIVA (Página 4 PDF)   -->
+  <!-- ===================================================================== -->
+  <section id="incluye" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+        <div class="space-y-3 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold">Tu Asesoría Integral</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+            ¿Qué incluye tu <span class="text-gold">asesoría?</span>
+          </h2>
+        </div>
+        <div class="liquid-glass rounded-2xl px-5 py-3.5 border-l-4 border-l-gold max-w-md">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gold">Tu programa no se queda estático.</p>
+          <p class="text-xs text-zinc-300 mt-0.5">Se ajusta a medida que tú avanzas: Entrenamiento + Alimentación + Seguimiento.</p>
+        </div>
+      </div>
+
+      <!-- 3 Columnas Oficiales de la Página 4 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+        <!-- 01 Entrenamiento Personalizado -->
+        <div class="liquid-glass specular-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between reveal">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/35 text-gold text-xs font-black tracking-widest">01</span>
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5h1.75v11H6.5zM15.75 6.5h1.75v11h-1.75zM4 9h2.5v6H4zM17.5 9H20v6h-2.5zM8.25 12h7.5" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-black uppercase tracking-wide text-white mb-5">Entrenamiento Personalizado</h3>
+            <ul class="space-y-3 text-sm text-zinc-300">
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Rutina personalizada al 100%</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Ejercicios seleccionados según tu objetivo</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Series y repeticiones planificadas</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Indicaciones detalladas de ejecución</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Progresión estructurada del entrenamiento</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Cardio dosificado cuando corresponda</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 02 Alimentación Personalizada -->
+        <div class="liquid-glass-gold specular-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between reveal">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-gold text-obsidian text-xs font-black tracking-widest">02</span>
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4c-1.5 1.8-4 2.4-5.5 4.8-1.8 3.2-.4 9 3.5 10.8 1.2.5 2.8.5 4 0 3.9-1.8 5.3-7.6 3.5-10.8C16 6.4 13.5 5.8 12 4z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-black uppercase tracking-wide text-white mb-5">Alimentación Personalizada</h3>
+            <ul class="space-y-3 text-sm text-zinc-200">
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Plan alimenticio personalizado a tu medida</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span><strong class="text-white">Plan de alimentación de 20 días</strong> estructurado</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Cantidades exactas de alimentos</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Distribución inteligente de comidas</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Fuentes de proteína y carbohidratos</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Guía de frutas, verduras e hidratación</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 03 Seguimiento -->
+        <div class="liquid-glass specular-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between reveal">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <span class="px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/35 text-gold text-xs font-black tracking-widest">03</span>
+              <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-black uppercase tracking-wide text-white mb-5">Seguimiento</h3>
+            <ul class="space-y-3 text-sm text-zinc-300">
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Control continuo de tu progreso físico</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Evaluación periódica de avances y marcas</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Ajustes de cargas y dieta cuando sean necesarios</span></li>
+              <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">✓</span><span>Orientación constante durante todo el proceso</span></li>
+            </ul>
+            <div class="mt-7 p-4 rounded-2xl bg-obsidian/70 border border-white/10 text-xs text-zinc-300">
+              <span class="text-gold font-bold block mb-1">Acompañamiento real:</span>
+              Un proceso diseñado para ti que responde a cómo reacciona tu cuerpo.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FUNCIONALIDAD INNOVADORA 2: VISTA PREVIA INTERACTIVA DE ENTREGABLES -->
+      <div class="liquid-glass rounded-[2rem] p-6 sm:p-8 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold">Vista Previa del Entregable</span>
+            <h3 class="text-xl sm:text-2xl font-black text-white">Mira cómo luce tu asesoría por dentro</h3>
+          </div>
+          <div class="inline-flex p-1.5 rounded-2xl bg-obsidian/80 border border-white/10 gap-1">
+            <button type="button" data-preview="workout" class="preview-tab px-4 py-2 rounded-xl text-xs font-bold transition">Rutina</button>
+            <button type="button" data-preview="nutrition" class="preview-tab px-4 py-2 rounded-xl text-xs font-bold transition">Plan 20 Días</button>
+            <button type="button" data-preview="tracking" class="preview-tab px-4 py-2 rounded-xl text-xs font-bold transition">Seguimiento</button>
+          </div>
+        </div>
+        <div id="previewStage" class="rounded-2xl bg-obsidian/70 border border-white/10 p-5 sm:p-6">
+          <!-- Contenido inyectado dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CONOCE A TU ENTRENADOR + BÓVEDA DE CERTIFICACIONES (Página 2 PDF)     -->
+  <!-- ===================================================================== -->
+  <section id="entrenador" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Perfil del Entrenador -->
+        <div class="lg:col-span-5 liquid-glass rounded-[2rem] p-7 sm:p-9 space-y-6 reveal">
+          <div class="flex items-center gap-4">
+            <div class="w-20 h-20 rounded-3xl liquid-glass-gold flex flex-col items-center justify-center shrink-0">
+              <span class="text-3xl font-black text-gold leading-none">AB</span>
+              <span class="text-[9px] font-bold uppercase tracking-widest text-zinc-300 mt-1">Coach</span>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Conoce a tu Entrenador</span>
+              <h2 class="text-2xl sm:text-3xl font-black text-white">ADRIAN BELCA</h2>
+              <p class="text-xs text-zinc-400">Jesús Omar Adriánzen Cruz</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            <p>
+              Soy <strong class="text-white">Adrian Belca</strong>, Personal Trainer enfocado en acompañar procesos de transformación física mediante <strong class="text-gold">entrenamiento, alimentación y seguimiento personalizado</strong>.
+            </p>
+            <p>
+              Mi metodología busca que cada alumno tenga un programa adaptado a su objetivo, nivel, experiencia, disponibilidad y punto de partida.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-gold/15 to-obsidian/80 border border-gold/35 p-5">
+            <span class="text-[10px] font-black uppercase tracking-[0.25em] text-gold">Mi Filosofía</span>
+            <p class="text-base sm:text-lg font-black text-white mt-1 leading-snug">
+              “NO TRABAJO CON UNA MISMA PLANTILLA PARA TODOS.”
+            </p>
+            <p class="text-xs text-zinc-300 mt-1.5">
+              Cada persona necesita una estrategia diferente para progresar de forma real y sostenible.
+            </p>
+          </div>
+        </div>
+
+        <!-- FUNCIONALIDAD INNOVADORA 3: BÓVEDA INTERACTIVA DE CERTIFICACIONES -->
+        <div class="lg:col-span-7 space-y-5 reveal">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold">Formación Verificada</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">Respaldo Académico e Internacional</h3>
+            </div>
+            <span class="text-xs text-zinc-400">Haz clic en cualquier credencial para inspeccionar</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Certificación 1: Florida Global University -->
+            <button
+              type="button"
+              onclick="openCertModal(0)"
+              class="text-left liquid-glass-gold specular-card rounded-3xl p-6 group hover:-translate-y-1 transition-all"
+            >
+              <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-gold text-obsidian text-[10px] font-black uppercase tracking-wider">Diploma Internacional</span>
+                <span class="text-xs font-mono text-gold/90">#1110753493</span>
+              </div>
+              <h4 class="relative z-10 text-base font-black text-white group-hover:text-gold transition-colors">
+                Executive Certified Diploma — Personal Trainer
+              </h4>
+              <p class="relative z-10 text-xs text-zinc-300 mt-2">
+                Florida Global University & Escuela Más Fitness · 90 horas académicas · Octubre 2026.
+              </p>
+              <div class="relative z-10 mt-4 text-xs font-bold text-gold flex items-center gap-1.5">
+                <span>Ver credencial detallada</span><span>→</span>
+              </div>
+            </button>
+
+            <!-- Certificación 2: Escuela Más Fitness -->
+            <button
+              type="button"
+              onclick="openCertModal(1)"
+              class="text-left liquid-glass specular-card rounded-3xl p-6 group hover:-translate-y-1 transition-all"
+            >
+              <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-gold text-[10px] font-black uppercase tracking-wider">Certificado Nacional</span>
+                <span class="text-xs font-mono text-zinc-400">EMF00654</span>
+              </div>
+              <h4 class="relative z-10 text-base font-black text-white group-hover:text-gold transition-colors">
+                Personal Trainer — Escuela Más Fitness
+              </h4>
+              <p class="relative z-10 text-xs text-zinc-300 mt-2">
+                90 horas pedagógicas teóricas y prácticas · Lima, enero 2026 · Validación RENADE/IPD.
+              </p>
+              <div class="relative z-10 mt-4 text-xs font-bold text-gold flex items-center gap-1.5">
+                <span>Ver credencial detallada</span><span>→</span>
+              </div>
+            </button>
+
+            <!-- Certificación 3: IPD -->
+            <button
+              type="button"
+              onclick="openCertModal(2)"
+              class="text-left liquid-glass specular-card rounded-3xl p-6 group hover:-translate-y-1 transition-all"
+            >
+              <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-gold text-[10px] font-black uppercase tracking-wider">Acreditación Oficial</span>
+                <span class="text-xs font-mono text-zinc-400">IPD / RENADE</span>
+              </div>
+              <h4 class="relative z-10 text-base font-black text-white group-hover:text-gold transition-colors">
+                Personal Trainer Certificado por IPD
+              </h4>
+              <p class="relative z-10 text-xs text-zinc-300 mt-2">
+                Entrenador en sala acreditado bajo resolución vigente. Técnica, seguridad y biomecánica.
+              </p>
+              <div class="relative z-10 mt-4 text-xs font-bold text-gold flex items-center gap-1.5">
+                <span>Ver credencial detallada</span><span>→</span>
+              </div>
+            </button>
+
+            <!-- Certificación 4: Nutrición Deportiva -->
+            <button
+              type="button"
+              onclick="openCertModal(3)"
+              class="text-left liquid-glass specular-card rounded-3xl p-6 group hover:-translate-y-1 transition-all"
+            >
+              <div class="relative z-10 flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-white/10 text-gold text-[10px] font-black uppercase tracking-wider">Especialización</span>
+                <span class="text-xs font-mono text-zinc-400">90 Horas</span>
+              </div>
+              <h4 class="relative z-10 text-base font-black text-white group-hover:text-gold transition-colors">
+                Formación en Nutrición Deportiva
+              </h4>
+              <p class="relative z-10 text-xs text-zinc-300 mt-2">
+                90 horas pedagógicas teóricas y prácticas completadas en Escuela Más Fitness.
+              </p>
+              <div class="relative z-10 mt-4 text-xs font-bold text-gold flex items-center gap-1.5">
+                <span>Ver credencial detallada</span><span>→</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PLANES Y PRECIOS CON COMPARADOR DINÁMICO (Página 5 del PDF)           -->
+  <!-- ===================================================================== -->
+  <section id="planes" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <!-- Encabezado y Switch de Visualización -->
+      <div class="text-center max-w-3xl mx-auto mb-12 space-y-4 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold">Planes y Precios • Inversión</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+          Elige tu <span class="text-gold">Plan</span>
+        </h2>
+        <p class="text-sm sm:text-base text-zinc-400">
+          Asesoría personalizada según tu disponibilidad. Todos los planes incluyen entrenamiento, plan alimenticio, seguimiento y ajustes según evolución.
+        </p>
+
+        <!-- Toggle innovador: Precio Total vs Inversión por Sesión -->
+        <div class="pt-2 flex items-center justify-center">
+          <div class="inline-flex items-center p-1.5 rounded-full liquid-glass gap-1">
+            <button id="priceTotalBtn" type="button" onclick="setPriceMode('total')" class="px-5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gold text-obsidian transition">
+              Inversión Total
+            </button>
+            <button id="priceSessionBtn" type="button" onclick="setPriceMode('session')" class="px-5 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider text-zinc-300 hover:text-white transition">
+              Por Sesión
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Planes -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7 items-center reveal">
+
+        <!-- PLAN PERSONALIZADO 10 SESIONES (S/ 150) -->
+        <div class="liquid-glass specular-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between h-full">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Plan Personalizado</span>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white">10 Sesiones</span>
+            </div>
+            <h3 class="text-2xl font-black text-white">Ritmo Flexible</h3>
+            <p class="text-xs text-zinc-400 mt-1">Ideal si cuentas con 2 a 3 días disponibles por semana.</p>
+
+            <div class="my-7 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-lg font-bold text-gold">S/</span>
+                <span data-total="150" data-session="15.00" class="plan-price text-5xl font-black text-white tracking-tight">150</span>
+                <span class="plan-unit text-xs text-zinc-400 font-semibold">/ 10 sesiones</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Entrenamiento personalizado</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Plan alimenticio personalizado</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Seguimiento de avances</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Ajustes según evolución</li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="openBookingModal('Plan Personalizado · 10 Sesiones (S/ 150)')"
+            class="relative z-10 w-full btn-liquid-clear py-4 rounded-2xl text-xs font-extrabold uppercase tracking-widest text-white"
+          >
+            Elegir Plan 10 Sesiones
+          </button>
+        </div>
+
+        <!-- PLAN PREMIUM 20 SESIONES — PLAN PRINCIPAL (S/ 300) -->
+        <div class="liquid-glass-gold specular-card rounded-[2.25rem] p-8 sm:p-9 flex flex-col justify-between lg:scale-105 animate-pulse-gold relative">
+          <!-- Cinta destacada -->
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-gold-light via-gold to-amber-500 text-obsidian text-[11px] font-black uppercase tracking-[0.2em] shadow-lg whitespace-nowrap">
+            ★ Plan Principal • Más Elegido
+          </div>
+
+          <div class="relative z-10 pt-2">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-black uppercase tracking-widest text-gold">Plan Premium</span>
+              <span class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-xs font-extrabold text-gold-light">20 Sesiones</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black text-white">Lunes a Viernes</h3>
+            <p class="text-xs text-zinc-200 mt-1">Máxima transformación con acompañamiento diario continuo.</p>
+
+            <div class="my-7 pb-6 border-b border-gold/25">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-xl font-bold text-gold">S/</span>
+                <span data-total="300" data-session="15.00" class="plan-price text-6xl font-black text-white tracking-tight">300</span>
+                <span class="plan-unit text-xs text-zinc-300 font-semibold">/ 20 sesiones</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-100 mb-8">
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold text-obsidian flex items-center justify-center text-xs font-black">✓</span>Entrenamiento personalizado (L a V)</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold text-obsidian flex items-center justify-center text-xs font-black">✓</span>Plan alimenticio completo de 20 días</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold text-obsidian flex items-center justify-center text-xs font-black">✓</span>Seguimiento prioritario constante</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold text-obsidian flex items-center justify-center text-xs font-black">✓</span>Ajustes precisos según evolución</li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="openBookingModal('Plan Premium · 20 Sesiones L-V (S/ 300)')"
+            class="relative z-10 w-full btn-liquid-gold py-4 rounded-2xl text-xs uppercase tracking-widest"
+          >
+            Empezar Plan Premium
+          </button>
+        </div>
+
+        <!-- PLAN PERSONALIZADO 15 SESIONES (S/ 200) -->
+        <div class="liquid-glass specular-card rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between h-full">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-widest text-zinc-400">Plan Personalizado</span>
+              <span class="px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-xs font-bold text-gold">15 Sesiones</span>
+            </div>
+            <h3 class="text-2xl font-black text-white">Equilibrio Óptimo</h3>
+            <p class="text-xs text-zinc-400 mt-1">Mejor relación costo por sesión para 3 a 4 días por semana.</p>
+
+            <div class="my-7 pb-6 border-b border-white/10">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-lg font-bold text-gold">S/</span>
+                <span data-total="200" data-session="13.33" class="plan-price text-5xl font-black text-white tracking-tight">200</span>
+                <span class="plan-unit text-xs text-zinc-400 font-semibold">/ 15 sesiones</span>
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Entrenamiento personalizado</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Plan alimenticio personalizado</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Seguimiento de avances</li>
+              <li class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-gold/15 text-gold flex items-center justify-center text-xs font-bold">✓</span>Ajustes según evolución</li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="openBookingModal('Plan Personalizado · 15 Sesiones (S/ 200)')"
+            class="relative z-10 w-full btn-liquid-clear py-4 rounded-2xl text-xs font-extrabold uppercase tracking-widest text-white"
+          >
+            Elegir Plan 15 Sesiones
+          </button>
+        </div>
+      </div>
+
+      <!-- Mensaje de Cierre de Precios del PDF -->
+      <div class="mt-12 liquid-glass rounded-3xl p-6 sm:p-8 text-center space-y-2 reveal">
+        <p class="text-xs sm:text-sm font-black uppercase tracking-[0.26em] text-gold">
+          “Tu objetivo. Tu plan. Tu progreso.”
+        </p>
+        <p class="text-lg sm:text-2xl font-extrabold text-white">
+          No estás pagando solo por entrenar. Estás invirtiendo en un proceso personalizado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CAMPO DE REDES SOCIALES (Social Liquid Glass Hub + Conexión Directa)  -->
+  <!-- ===================================================================== -->
+  <section id="redes" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+        <!-- Tarjetas de Redes Sociales -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-gold">Comunidad y Redes Sociales</span>
+            <h2 class="text-3xl sm:text-4xl font-black text-white">
+              Conecta con <span class="text-gold">Adrian Belca</span>
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400">
+              Sigue contenido diario sobre técnica en sala, nutrición deportiva real, transformaciones y resolución de dudas en vivo.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Instagram -->
+            <div class="liquid-glass specular-card rounded-3xl p-5 flex items-center justify-between gap-4 group">
+              <div class="relative z-10 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold/25 via-pink-500/20 to-purple-500/20 border border-white/15 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-white">Instagram</div>
+                  <div class="text-xs text-gold font-medium">@adrianbelca</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Rutinas, tips y avances</div>
+                </div>
+              </div>
+              <a
+                href="https://www.instagram.com/adrianbelca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative z-10 px-3 py-2 rounded-xl btn-liquid-clear text-[11px] font-bold text-white shrink-0"
+              >
+                Seguir
+              </a>
+            </div>
+
+            <!-- WhatsApp Directo -->
+            <div class="liquid-glass-gold specular-card rounded-3xl p-5 flex items-center justify-between gap-4 group">
+              <div class="relative z-10 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/35 flex items-center justify-center text-emerald-300 group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.5 8.5 0 0 1-12.55 7.47L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5c.4 1.8 2.2 3.6 4 4l1.2-1.2 1.8.8v1.4c-3.5.3-7.3-3.5-7-7h1.4l.8 1.8-1.2 1.2z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-white">WhatsApp 1 a 1</div>
+                  <div class="text-xs text-gold-light font-medium">Asesoría Directa</div>
+                  <div class="text-[11px] text-zinc-300 mt-0.5">Respuesta personalizada</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="openBookingModal('Consulta Directa por WhatsApp')"
+                class="relative z-10 px-3 py-2 rounded-xl btn-liquid-gold text-[11px] uppercase shrink-0"
+              >
+                Escribir
+              </button>
+            </div>
+
+            <!-- TikTok -->
+            <div class="liquid-glass specular-card rounded-3xl p-5 flex items-center justify-between gap-4 group">
+              <div class="relative z-10 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-white">TikTok</div>
+                  <div class="text-xs text-gold font-medium">@adrianbelca</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Ejecución y mitos fitness</div>
+                </div>
+              </div>
+              <a
+                href="https://www.tiktok.com/@adrianbelca"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative z-10 px-3 py-2 rounded-xl btn-liquid-clear text-[11px] font-bold text-white shrink-0"
+              >
+                Seguir
+              </a>
+            </div>
+
+            <!-- YouTube -->
+            <div class="liquid-glass specular-card rounded-3xl p-5 flex items-center justify-between gap-4 group">
+              <div class="relative z-10 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-red-500/15 border border-red-400/25 flex items-center justify-center text-gold group-hover:scale-110 transition-transform">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.9 28.9 0 0 0 1.96 12a28.9 28.9 0 0 0 .46 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95c.31-1.59.46-3.2.46-4.81 0-1.61-.15-3.22-.46-4.81zM10 15.1V8.9l5.2 3.1L10 15.1z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-white">YouTube</div>
+                  <div class="text-xs text-gold font-medium">Adrian Belca Training</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5">Guías técnicas completas</div>
+                </div>
+              </div>
+              <a
+                href="https://www.youtube.com/@adrianbelca"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="relative z-10 px-3 py-2 rounded-xl btn-liquid-clear text-[11px] font-bold text-white shrink-0"
+              >
+                Ver Canal
+              </a>
+            </div>
+          </div>
+
+          <!-- Barra adicional Facebook & Correo -->
+          <div class="liquid-glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-gold font-black">f</span>
+              <div>
+                <span class="font-bold text-white">Facebook Comunidad:</span>
+                <span class="text-zinc-400 ml-1">Adrian Belca Personal Trainer</span>
+              </div>
+            </div>
+            <a
+              href="https://www.facebook.com/Adriano.fit05/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-gold font-bold hover:underline"
+            >
+              Seguir en Facebook ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Campo Interactivo: Déjame tu Red Social para Contacto Rápido -->
+        <div class="lg:col-span-5 liquid-glass rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between reveal">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-[10px] font-black uppercase tracking-widest mb-4">
+              Contacto Social Directo
+            </span>
+            <h3 class="text-2xl font-black text-white">¿Prefieres que te contacte por tu red favorita?</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2">
+              Deja tu usuario de Instagram, TikTok o número de WhatsApp y recibe orientación inicial gratuita sobre tu objetivo.
+            </p>
+
+            <form id="socialConnectForm" class="mt-6 space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Tu Nombre</label>
+                <input
+                  id="socialName"
+                  type="text"
+                  required
+                  placeholder="Ej. Carlos Mendoza"
+                  class="w-full bg-obsidian/75 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold transition"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Red Social</label>
+                  <select
+                    id="socialPlatform"
+                    class="w-full bg-obsidian/75 border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-gold transition"
+                  >
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Facebook">Facebook</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Tu @Usuario / Número</label>
+                  <input
+                    id="socialHandle"
+                    type="text"
+                    required
+                    placeholder="@tuusuario o +51..."
+                    class="w-full bg-obsidian/75 border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-gold transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">¿Qué objetivo buscas?</label>
+                <select
+                  id="socialGoal"
+                  class="w-full bg-obsidian/75 border border-white/15 rounded-xl px-3.5 py-3 text-sm text-white focus:outline-none focus:border-gold transition"
+                >
+                  <option>Pérdida de grasa</option>
+                  <option>Ganancia muscular</option>
+                  <option>Recomposición corporal</option>
+                  <option>Fuerza</option>
+                  <option>Condición física</option>
+                </select>
+              </div>
+
+              <button type="submit" class="w-full btn-liquid-gold py-3.5 rounded-2xl text-xs uppercase tracking-widest">
+                Solicitar Contacto por Red Social
+              </button>
+            </form>
+          </div>
+
+          <p class="text-[11px] text-zinc-500 mt-5 text-center">
+            Sin spam · Atención directa con Adrian Belca.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/10 bg-obsidian/80 backdrop-blur-xl py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl liquid-glass-gold flex items-center justify-center font-black text-gold">AB</div>
+        <div>
+          <div class="text-sm font-black uppercase tracking-[0.2em] text-white">ADRIAN BELCA</div>
+          <div class="text-xs text-zinc-400">Personal Trainer certificado por IPD | Nutrición Deportiva | Entrenamiento personalizado</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-zinc-400">
+        <a href="#inicio" class="hover:text-gold transition">Inicio</a>
+        <a href="#metodo" class="hover:text-gold transition">Método</a>
+        <a href="#diagnostico" class="hover:text-gold transition">Diagnóstico</a>
+        <a href="#planes" class="hover:text-gold transition">Planes</a>
+        <a href="#redes" class="hover:text-gold transition">Redes</a>
+      </div>
+
+      <div class="text-xs text-zinc-500">
+        © <span id="yearSpan"></span> Adrian Belca. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FUNCIONALIDAD INNOVADORA 4: ASISTENTE FLOTANTE "MÉTODO BELCA"         -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <!-- Panel del Chat -->
+    <div id="assistantPanel" class="hidden mb-3 w-[320px] sm:w-[360px] liquid-nav rounded-3xl overflow-hidden shadow-2xl border border-gold/30">
+      <div class="px-5 py-4 bg-gradient-to-r from-gold/20 to-obsidian/80 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gold text-obsidian font-black text-xs flex items-center justify-center">AB</div>
+          <div>
+            <div class="text-xs font-black text-white uppercase tracking-wider">Asistente Belca</div>
+            <div class="text-[10px] text-emerald-400 font-semibold flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea ahora
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleAssistant()" class="text-zinc-400 hover:text-white p-1" aria-label="Cerrar asistente">✕</button>
+      </div>
+
+      <div id="chatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs">
+        <div class="bg-white/10 border border-white/10 rounded-2xl rounded-tl-sm p-3 text-zinc-200 leading-relaxed">
+          ¡Hola! Soy el asistente de <strong class="text-gold">Adrian Belca</strong>. Pregúntame sobre planes (S/ 150, S/ 200, S/ 300), el plan de alimentación de 20 días o las certificaciones.
+        </div>
+      </div>
+
+      <!-- Chips rápidos -->
+      <div class="px-4 pb-2 flex flex-wrap gap-1.5">
+        <button type="button" onclick="askAssistant('¿Qué precios tienen los planes?')" class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-bold text-gold hover:bg-gold hover:text-obsidian transition">Precios</button>
+        <button type="button" onclick="askAssistant('¿Cómo es el plan de alimentación de 20 días?')" class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-bold text-gold hover:bg-gold hover:text-obsidian transition">Nutrición 20 días</button>
+        <button type="button" onclick="askAssistant('¿Qué certificaciones tiene Adrian?')" class="px-2.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-[10px] font-bold text-gold hover:bg-gold hover:text-obsidian transition">Certificaciones</button>
+      </div>
+
+      <form id="chatForm" class="p-3 border-t border-white/10 flex gap-2">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="Escribe tu duda..."
+          class="flex-1 bg-obsidian/80 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-gold"
+        />
+        <button type="submit" class="btn-liquid-gold px-3.5 py-2 rounded-xl text-xs">Enviar</button>
+      </form>
+    </div>
+
+    <!-- Botón Burbuja -->
+    <button
+      id="assistantToggleBtn"
+      type="button"
+      onclick="toggleAssistant()"
+      aria-label="Abrir asistente de asesoría"
+      aria-expanded="false"
+      class="ml-auto w-14 h-14 rounded-full btn-liquid-gold flex items-center justify-center shadow-2xl"
+    >
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 0 1 .778-.332 48.294 48.294 0 0 0 5.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE RESERVA / INSCRIPCIÓN LIQUID GLASS                           -->
+  <!-- ===================================================================== -->
+  <div id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle" class="hidden fixed inset-0 z-[60] items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-nav rounded-[2rem] max-w-lg w-full p-6 sm:p-8 border border-gold/35 relative">
+      <button type="button" onclick="closeBookingModal()" aria-label="Cerrar modal de reserva" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-sm">✕</button>
+
+      <span class="text-[11px] font-black uppercase tracking-[0.22em] text-gold">Comienza Tu Proceso</span>
+      <h3 id="bookingModalTitle" class="text-2xl font-black text-white mt-1">Reserva tu Asesoría</h3>
+      <p id="selectedPlanLabel" class="text-xs font-bold text-gold-light bg-gold/10 border border-gold/30 rounded-xl px-3.5 py-2 mt-3 inline-block">
+        Plan Premium · 20 Sesiones (S/ 300)
+      </p>
+
+      <form id="bookingForm" class="mt-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Nombre Completo</label>
+          <input id="bookName" type="text" required placeholder="Tu nombre y apellido" class="w-full bg-obsidian/80 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">WhatsApp</label>
+            <input id="bookPhone" type="tel" required placeholder="+51 999 000 000" class="w-full bg-obsidian/80 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Instagram (Opcional)</label>
+            <input id="bookIg" type="text" placeholder="@tuusuario" class="w-full bg-obsidian/80 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Resumen de Punto de Partida</label>
+          <textarea id="bookNotes" rows="3" class="w-full bg-obsidian/80 border border-white/15 rounded-xl px-4 py-2.5 text-xs text-zinc-200 focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <button type="submit" class="w-full btn-liquid-gold py-4 rounded-2xl text-xs uppercase tracking-widest">
+          Confirmar Solicitud de Asesoría
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INSPECTOR DE CERTIFICACIONES                                    -->
+  <!-- ===================================================================== -->
+  <div id="certModal" role="dialog" aria-modal="true" aria-label="Detalle de certificación" class="hidden fixed inset-0 z-[60] items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-glass-gold rounded-[2rem] max-w-lg w-full p-6 sm:p-8 relative">
+      <button type="button" onclick="closeCertModal()" aria-label="Cerrar modal de certificación" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center text-white text-sm">✕</button>
+      <div id="certModalBody" class="space-y-4">
+        <!-- Rellenado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN TOAST LIQUID GLASS (Sustituye cualquier alert)           -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed top-24 right-5 z-[70] hidden items-center gap-3 liquid-glass-gold px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-bold text-white shadow-2xl">
+    <span class="w-6 h-6 rounded-full bg-gold text-obsidian flex items-center justify-center font-black text-xs">✓</span>
+    <span id="toastText">Acción completada</span>
+  </div>
+
+  <script defer src="{{SCRIPT_PATH}}"></script>
+</body>
+</html>
